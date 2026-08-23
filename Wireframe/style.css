@@ -1,8 +1,66 @@
-/*
-  (Suggestion) Use a top-down approach when applying CSS:
-  1. Lay out the top-level elements: <header>, <main>, <footer>
-  2. Lay out the articles within <main>
-  3. Style individual elements
+header {
+  padding: 1rem 10px;
+  text-align: center;
+}
 
-  Please REMOVE this comment before submitting your work.
-*/
+header * {
+  margin: 0;
+}
+
+main {
+  overflow: auto;
+  padding: 0px 10px 60px;
+
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.5rem;
+}
+
+@media (max-width: 720px) {
+  main {
+    grid-template-columns: auto; /* Single column for narrow screen */
+  }
+}
+
+article {
+  border: 1px solid #888;
+  padding: 10px;
+
+  display: grid;
+  grid-template-rows: auto auto 1fr auto;   /* img, h2, div.content, a */
+  gap: 1rem;
+}
+
+article:first-child {
+  grid-column: 1 / -1; /* span 2 columns */
+}
+
+article * {
+  margin: 0;
+}
+
+article img {
+  display: block;
+  width: 100%;
+  height: 200px;
+  /* crop if image is larger than the available space */
+  object-fit: cover;
+}
+
+article a {
+  justify-self: start;
+  padding: 0.5rem;
+  border: 2px groove #888;
+  text-decoration: none;
+}
+
+footer {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 50px;
+  text-align: center;
+  border-top: 2px solid #eee;
+  background: #fff;
+}
